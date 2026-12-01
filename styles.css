@@ -970,7 +970,9 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 /* Carte : gabarit fixe, calé sur la largeur de la fenêtre pour montrer
    nettement « 3 cartes et une amorce » sur desktop. */
 .tech-card {
-    flex: 0 0 clamp(150px, 27%, 240px);
+    /* 5 domaines : cartes plus larges, on en voit ~4 et la suivante dépasse,
+       ce qui garde un défilement utile (sinon tout tiendrait à l'écran). */
+    flex: 0 0 clamp(190px, 30%, 270px);
     scroll-snap-align: start;
     display: grid;
     gap: .18rem;
@@ -1071,7 +1073,7 @@ html[data-theme="dark"] .tech-card {
 .carousel__nav--toggle.is-paused { color: var(--brand-strong); border-color: color-mix(in srgb, var(--brand) 40%, var(--line-strong)); }
 
 @media (max-width: 900px) {
-    .tech-card { flex-basis: clamp(150px, 34%, 240px); }
+    .tech-card { flex-basis: clamp(170px, 34%, 260px); }
 }
 
 @media (max-width: 620px) {
