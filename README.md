@@ -53,12 +53,13 @@ offre, réassurance, action.
 1. **Hero (`#accueil`)** — proposition de valeur, CTA, preuves rapides, maquette
    d'interface animée et rangée de trois cartes de synthèse alignées sous la
    maquette (aucune superposition).
-2. **Carrousel technos** — « Les briques que nous maîtrisons » : 11 cartes en
-   défilement horizontal visible, qui avance **automatiquement** avec un
-   arrêt de 2,6 s sur chaque carte (≈ 3,2 s par carte, glissade comprise),
-   avec pause/lecture, boutons précédent/suivant, compteur « 4–6 / 11 »,
-   barre de progression, molette, glisser à la souris, balayage tactile et
-   navigation clavier.
+2. **Carrousel des domaines** — « Les briques que nous maîtrisons » : les
+   **cinq axes** de l'agence (Infrastructure, Réseaux, Data, Web, Acquisition)
+   en cartes larges, en défilement horizontal, qui avance **automatiquement**
+   avec un arrêt de 2,6 s sur chaque carte (≈ 3,2 s par carte, glissade
+   comprise), avec pause/lecture, boutons précédent/suivant, compteur
+   « 2–4 / 5 », barre de progression, molette, glisser à la souris, balayage
+   tactile et navigation clavier.
 3. **Expertises (`#services`)** — web, SEO, e-commerce, data, réseaux et serveurs.
 4. **Réalisations (`#realisations`)** — projets réels en grille 2 × 2 sur desktop,
    avec filtres, galeries d'images, visionneuse et liens vers les démos. Les quatre
@@ -94,7 +95,7 @@ offre, réassurance, action.
 | Révélations | Animation d'apparition via `IntersectionObserver` |
 | Compteurs | Chiffres du bandeau KPI animés à l'arrivée dans le viewport |
 | Projets | Filtres Web / Applications / Jeux, vignettes, lightbox clavier et tactile |
-| Carrousel technos | Avance automatique (2,6 s d'arrêt par carte + 0,6 s de transition, retour au début en fin de liste), pause au survol / focus / molette / glisser, bouton pause-lecture, alignement par carte (`scroll-snap`), compteur et barre de progression |
+| Carrousel des domaines | Avance automatique (2,6 s d'arrêt par carte + 0,6 s de transition, retour au début en fin de liste), pause au survol / focus / molette / glisser, bouton pause-lecture, alignement par carte (`scroll-snap`), compteur et barre de progression |
 | FAQ | Accordéon natif (`details` / `summary`), une réponse ouverte à la fois |
 | Formulaire | Validation navigateur, normalisation du téléphone, message WhatsApp pré-rempli, lien de secours si l'onglet est bloqué |
 | WhatsApp | Tous les CTA basculent vers un e-mail pré-rempli tant que `WHATSAPP_NUMBER` est vide |
