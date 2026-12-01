@@ -7,8 +7,7 @@ Landing page statique de **TechZen**, une agence à Abidjan qui réunit :
 - e-commerce ;
 - analyse de données et tableaux de bord ;
 - réseaux informatiques, Wi-Fi, Windows Server et cybersécurité ;
-- vidéosurveillance IP ;
-- installation Starlink.
+- vidéosurveillance IP.
 
 > « Créez un site web à votre image, performant et sur-mesure. »
 
@@ -79,14 +78,12 @@ offre, réassurance, action.
    Windows Server et continuité d'activité.
 9. **Vidéosurveillance (`#videosurveillance`)** — étude, plan de pose, PoE, NVR,
    accès mobile, maintenance et zones d'intervention.
-10. **Installation Starlink (`#starlink`)** — vérification du site, fixation,
-    câblage, mise en service, réseau local, continuité 4G et tarifs indicatifs.
-11. **FAQ (`#faq`)** — délais, SEO, reprise de l'existant, propriété des accès,
+10. **FAQ (`#faq`)** — délais, SEO, reprise de l'existant, propriété des accès,
     interventions hors Abidjan et maintenance.
-12. **Contact (`#contact`)** — formulaire pré-rempli vers WhatsApp, WhatsApp,
+11. **Contact (`#contact`)** — formulaire pré-rempli vers WhatsApp, WhatsApp,
     e-mail et localisation.
-13. **CTA final** — prise de rendez-vous de 15 minutes.
-14. **Footer** — services, réalisations, contact et rappel de positionnement.
+12. **CTA final** — prise de rendez-vous de 15 minutes.
+13. **Footer** — services, réalisations, contact et rappel de positionnement.
 
 ## Fonctionnalités
 
@@ -172,7 +169,6 @@ Les contenus sont volontairement écrits en clair dans `index.html` :
 
 - titres et argumentaire : directement dans chaque `<section>` ;
 - FAQ : éléments `<details class="qa">` ;
-- forfaits Starlink et tarifs : bloc `.sl-plans` ;
 - réalisations et liens de démonstration : cartes `.project` ;
 - affiches de couverture : images `assets/img/*-cover.webp` (1200 × 675) et leur
   variante mobile `*-cover-tall.webp` (880 × 1100), stylées par `.project--poster`
