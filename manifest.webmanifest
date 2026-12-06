@@ -1,7 +1,7 @@
 {
-  "name": "TechZen — Sites web, SEO & infrastructure IT",
+  "name": "TechZen — Agence digitale & infrastructure IT",
   "short_name": "TechZen",
-  "description": "Création de sites web et boutiques en ligne, référencement, analyse de données, réseaux informatiques, Windows Server et vidéosurveillance.",
+  "description": "Agence digitale à Abidjan : sites web, e-commerce, applications, analyse de données, référencement, réseaux informatiques, vidéosurveillance et serveurs Windows.",
   "lang": "fr",
   "start_url": "./index.html",
   "scope": "./",

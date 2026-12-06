@@ -573,8 +573,10 @@
         if (lbReturnFocus && lbReturnFocus.focus) lbReturnFocus.focus();
     }
 
-    $$(".project").forEach(function (card) {
-        var media = $(".project__media", card);
+    /* Les cartes de l'accueil utilisent .project ; les études de cas de la page
+       « Nos projets » utilisent .case avec la même structure interne. */
+    $$(".project, .case").forEach(function (card) {
+        var media = $(".project__media, .case__media", card);
         if (!media) return;
         var main = $("img[data-main]", media);
         var thumbs = $$(".project__thumbs button", card);
