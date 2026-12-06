@@ -1,4 +1,4 @@
-# TechZen — Landing page
+# TechZen — Site vitrine
 
 Landing page statique de **TechZen**, une agence à Abidjan qui réunit :
 
@@ -24,13 +24,68 @@ python3 -m http.server 8080
 Ouvrir directement `index.html` fonctionne aussi ; un serveur local est préférable
 pour tester le manifeste PWA, les chemins relatifs et les démos.
 
+## Les pages du site
+
+Le site est **statique** : chaque page est un fichier HTML autonome, servi tel
+quel par n'importe quel hébergement (Apache, Nginx, Netlify, GitHub Pages).
+Il n'y a ni base de données ni moteur de gabarit à installer.
+
+| Page | URL | Rôle |
+| --- | --- | --- |
+| Accueil | `/` | Promesse, domaines, expertises, réalisations, méthode, FAQ, contact |
+| Services | `/services/` | Les 8 prestations groupées par famille (Web, Data, Acquisition, Infrastructure) |
+| Service | `/services/<slug>` | Une page par prestation : offre, détail, publics, FAQ, services liés |
+| Nos projets | `/nos-projets.html` | 4 études de cas : contexte, travail réalisé, résultat, galerie, démos |
+| À propos | `/a-propos.html` | L'agence, ses principes, ses zones d'intervention, ses contacts |
+
+Les huit services et leurs URL :
+
+1. `creation-site-web` — création de site web
+2. `site-e-commerce` — boutique en ligne, paiement mobile money
+3. `application-web` — applications métier et PWA
+4. `analyse-de-donnees` — tableaux de bord et rapports
+5. `referencement-seo` — référencement naturel et SEO local
+6. `reseau-informatique` — audit, câblage, Wi-Fi, VLAN, VPN
+7. `videosurveillance` — caméras IP, NVR, accès mobile
+8. `installation-logiciel-serveur` — Windows Server, Active Directory, sauvegardes
+
+**Liens entre les pages.** Toutes les pages partagent le même pied de page (les
+8 services + l'agence) et le même menu (Services · Projets · À propos ·
+Vidéosurveillance · FAQ). Sur l'accueil, « Services » et « Vidéosurveillance »
+sont des ancres internes ; sur les pages intérieures, elles pointent vers les
+pages correspondantes. Chaque page service rappelle la famille à laquelle elle
+appartient, renvoie vers 3 services complémentaires et vers le sommaire.
+
+**URLs propres.** Les liens internes utilisent l'extension `.html`, qui
+fonctionne partout, y compris sans réécriture d'URL. Le fichier `.htaccess`
+ajoute en plus les formes sans extension (`/services/creation-site-web`) et
+`/services/` pour les serveurs Apache : les deux adressent la même page, sans
+redirection ni contenu dupliqué pénalisant.
+
 ## Structure du dépôt
 
 ```text
-index.html               Page unique : toutes les sections (navigation → footer)
+index.html               Accueil : présentation, domaines, expertises, réalisations, méthode,
+                         infrastructure, vidéosurveillance, FAQ, contact
+a-propos.html            L'agence : raison d'être, principes, zones d'intervention
+nos-projets.html         Les 4 réalisations en études de cas détaillées
+
+services/
+  index.html             Sommaire des 8 prestations, groupées par famille
+  creation-site-web.html
+  site-e-commerce.html
+  application-web.html
+  analyse-de-donnees.html
+  referencement-seo.html
+  reseau-informatique.html
+  videosurveillance.html
+  installation-logiciel-serveur.html
+
 styles.css               Design system, composants, responsive et thème clair / sombre
-script.js                Interactions (pas de dépendance)
+script.js                Interactions (pas de dépendance), partagé par toutes les pages
 manifest.webmanifest     Manifeste PWA du site
+robots.txt               Directives d'exploration + déclaration du sitemap
+sitemap.xml              Les 12 pages publiques
 favicon.png              Icône générale
 
 assets/logo/             Logos TechZen et tailles dérivées
@@ -99,7 +154,9 @@ offre, réassurance, action.
 | FAQ | Accordéon natif (`details` / `summary`), une réponse ouverte à la fois |
 | Formulaire | Validation navigateur, normalisation du téléphone, message WhatsApp pré-rempli, lien de secours si l'onglet est bloqué |
 | WhatsApp | Tous les CTA basculent vers un e-mail pré-rempli tant que `WHATSAPP_NUMBER` est vide |
-| Lightbox | Navigation Précédent / Suivant, fermeture au clavier et au clic sur le fond |
+| Lightbox | Navigation Précédent / Suivant, fermeture au clavier et au clic sur le fond — sur l'accueil comme sur les études de cas |
+| Pages de service | 8 pages détaillées (offre, colonnes de détail, publics, FAQ propre, 3 services liés), menu qui adapte « FAQ » à la page courante |
+| Études de cas | Page projets : contexte, travail réalisé, résultat chiffré en mots, galerie et démos, une carte par projet |
 
 ## Personnalisation
 
@@ -190,8 +247,13 @@ Les contenus sont volontairement écrits en clair dans `index.html` :
 - pages statiques, aucun framework côté runtime ;
 - images WebP, `loading="lazy"` hors premier visuel et dimensions déclarées ;
 - polices Google Fonts préchargées proprement (`preconnect`) ;
-- données structurées `ProfessionalService` en JSON-LD ;
-- balises Open Graph, Twitter Card, description et auteur ;
+- données structurées en JSON-LD : `ProfessionalService` sur l'accueil,
+  `Service` + `BreadcrumbList` + `FAQPage` sur chaque page service,
+  `CollectionPage` sur les projets, `AboutPage` sur l'agence ;
+- URL canonique, `og:url` et image Open Graph **absolue** sur chaque page ;
+- `robots.txt` et `sitemap.xml` déclarant les 12 pages publiques ;
+- un seul `h1` par page, hiérarchie de titres respectée, fil d'Ariane visible
+  et balisé ;
 - thème sombre sans flash via préférence système et `localStorage` ;
 - poids HTML/CSS/JS contenu, adapté à un hébergement statique économique.
 
@@ -288,9 +350,13 @@ Le site est statique, à l'exception du formulaire (`contact.php`, PHP + SMTP).
 
 ### Hébergement actuel : cPanel (TPEcloud) sur techzen.ci
 
-1. Téléverser à la racine publique (`public_html`) : `index.html`, `styles.css`,
-   `script.js`, `manifest.webmanifest`, `favicon.png`, `assets/`, `demo/`,
-   `contact.php`, `config.example.php` et `.htaccess`.
+1. Téléverser à la racine publique (`public_html`) **toute la racine du dépôt** :
+   `index.html`, `a-propos.html`, `nos-projets.html`, le dossier `services/`,
+   `styles.css`, `script.js`, `manifest.webmanifest`, `favicon.png`,
+   `robots.txt`, `sitemap.xml`, `assets/`, `demo/`, `contact.php`,
+   `config.example.php` et `.htaccess`.
+   Sans le dossier `services/`, le sommaire et les huit pages de service
+   renverront une erreur 404.
 2. Créer `config.php` **sur le serveur** (jamais dans le dépôt) et y mettre le
    mot de passe de `mysupport@techzen.ci`.
 3. Vérifier PHP 8.x dans « Select PHP Version » (extensions `openssl` et
@@ -299,6 +365,8 @@ Le site est statique, à l'exception du formulaire (`contact.php`, PHP + SMTP).
    de test.
 5. Dans « Email Deliverability », vérifier SPF et DKIM : sans eux, les mails
    peuvent tomber en spam.
+6. Dans Google Search Console, soumettre `https://techzen.ci/sitemap.xml`
+   (le fichier `robots.txt` le déclare déjà).
 
 ⚠️ `techzenc@techzen.ci` est un compte **système** et le plan ne prévoit
 qu'une boîte : c'est `mysupport@techzen.ci` qui reçoit et expédie. L'adresse
@@ -330,13 +398,18 @@ visiteurs restent dans leur navigateur.
 Il n'y a pas encore de suite de tests automatisés. Avant une mise en production :
 
 ```bash
-python3 -m http.server 8080
+python3 -m http.server 8080      # servir la racine du dépôt
 node --check script.js
 ```
 
 Puis vérifier manuellement : menu mobile, filtres projets, démos, lightbox,
 formulaire (e-mail puis WhatsApp), thème clair / sombre, navigation clavier et
-affichage mobile.
+affichage mobile. Côté pages intérieures : fil d'Ariane, liens du pied de page,
+bouton « Demander un devis », visionneuse des études de cas, et absence de
+défilement horizontal sur un écran de 360 px.
+
+Après une modification de contenu, penser à mettre à jour `sitemap.xml` si une
+page est ajoutée ou renommée.
 
 ## Licence et propriété
 

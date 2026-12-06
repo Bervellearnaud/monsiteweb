@@ -19,6 +19,27 @@ Options -Indexes
     Header always set X-Frame-Options "SAMEORIGIN"
 </IfModule>
 
+# URLs propres : /services/creation-site-web se sert sans le .html, et /services/
+# tombe sur le sommaire. Les liens internes restent en .html : ils fonctionnent
+# même sans mod_rewrite, les deux formes cohabitent sans redirection.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Adresse absolue du site (à ajuster si le domaine change).
+    RewriteBase /
+
+    # /page.html -> /page (le fichier reste accessible, on ne redirige pas).
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.html -f
+    RewriteRule ^(.+?)/?$ $1.html [L]
+
+    # /services -> /services/index.html
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}/index.html -f
+    RewriteRule ^(.+?)/?$ $1/index.html [L]
+</IfModule>
+
 # Compression des fichiers texte.
 <IfModule mod_deflate.c>
     AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml

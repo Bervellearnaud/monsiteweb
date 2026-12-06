@@ -1,0 +1,9 @@
+# TechZen — https://techzen.ci
+User-agent: *
+Allow: /
+Disallow: /config.php
+Disallow: /config.example.php
+Disallow: /contact.log
+Disallow: /demo/
+
+Sitemap: https://techzen.ci/sitemap.xml
