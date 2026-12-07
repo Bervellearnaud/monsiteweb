@@ -32,7 +32,7 @@ Il n'y a ni base de données ni moteur de gabarit à installer.
 
 | Page | URL | Rôle |
 | --- | --- | --- |
-| Accueil | `/` | Promesse, domaines, expertises, réalisations, méthode, FAQ, contact |
+| Accueil | `/` | **Présentation de l'agence** : promesse, qui nous sommes, 4 familles de services, 2 projets en aperçu, couverture, méthode, FAQ, contact |
 | Services | `/services/` | Les 8 prestations groupées par famille (Web, Data, Acquisition, Infrastructure) |
 | Service | `/services/<slug>` | Une page par prestation : offre, détail, publics, FAQ, services liés |
 | Nos projets | `/nos-projets.html` | 4 études de cas : contexte, travail réalisé, résultat, galerie, démos |
@@ -48,6 +48,17 @@ Les huit services et leurs URL :
 6. `reseau-informatique` — audit, câblage, Wi-Fi, VLAN, VPN
 7. `videosurveillance` — caméras IP, NVR, accès mobile
 8. `installation-logiciel-serveur` — Windows Server, Active Directory, sauvegardes
+
+**Navigation.** Le menu est identique sur les 12 pages : **Accueil · Nos
+services · Nos projets · À propos · Contact**. L'entrée « Contact » mène au
+formulaire de l'accueil. La page courante est signalée par `aria-current`
+(`page` sur l'accueil, les projets, l'agence et le sommaire ; `true` sur
+« Nos services » depuis une fiche service).
+
+**L'accueil présente l'agence**, il ne fait pas le travail des pages dédiées :
+quatre familles de prestations (Web, Data, Acquisition, Infrastructure), deux
+projets en aperçu, une section « ce que nous couvrons », la méthode, la FAQ
+courte et le formulaire. Le détail vit sur les pages.
 
 **Liens entre les pages.** Toutes les pages partagent le même pied de page (les
 8 services + l'agence) et le même menu (Services · Projets · À propos ·
@@ -105,51 +116,39 @@ demo/                    Démos autonomes exécutées dans le navigateur
 La page suit un parcours de conversion classique : promesse, preuves, méthode,
 offre, réassurance, action.
 
-1. **Hero (`#accueil`)** — proposition de valeur, CTA, preuves rapides, maquette
-   d'interface animée et rangée de trois cartes de synthèse alignées sous la
-   maquette (aucune superposition).
+1. **Hero (`#accueil`)** — TechZen en une phrase, deux boutons (projets, services),
+   preuves rapides, maquette d'interface animée et trois cartes de synthèse.
 2. **Carrousel des domaines** — « Les briques que nous maîtrisons » : les
-   **cinq axes** de l'agence (Infrastructure, Réseaux, Data, Web, Acquisition)
-   en cartes larges, en défilement horizontal, qui avance **automatiquement**
-   avec un arrêt de 2,6 s sur chaque carte (≈ 3,2 s par carte, glissade
-   comprise), avec pause/lecture, boutons précédent/suivant, compteur
-   « 2–4 / 5 », barre de progression, molette, glisser à la souris, balayage
-   tactile et navigation clavier.
-3. **Expertises (`#services`)** — web, SEO, e-commerce, data, réseaux et serveurs.
-4. **Réalisations (`#realisations`)** — projets réels en grille 2 × 2 sur desktop,
-   avec filtres, galeries d'images, visionneuse et liens vers les démos. Les quatre
-   cartes partagent le même principe d'affiche : titre, accroche et badges à gauche,
-   maquette multi-écrans à droite. Paintball 2D et Puzzle Studio utilisent en plus
-   une variante verticale (`*-cover-tall.webp`) sous 620 px via `<picture>`.
-   Les technologies ne sont plus répétées en pastilles sous le texte : elles sont
-   déjà annoncées dans le paragraphe et, pour l'essentiel, dans les mots-clés des
-   affiches. Les cartes gardent le badge d'état (« Jouable ici », « Démo
-   interactive »), la galerie de vignettes et les boutons d'action.
-5. **Chiffres clés** — bandeau sombre : délai de réponse, étendue des expertises,
-   sur-mesure et interlocuteur unique.
-6. **Croissance / SEO (`#croissance`)** — visibilité Google, acquisition locale,
-   conversion et SEO e-commerce.
-7. **Méthode (`#methode`)** — cadrage, conception, mise en ligne, mesure.
-8. **Infrastructure (`#infrastructure`)** — audits, refontes, nouveau réseau,
-   Windows Server et continuité d'activité.
-9. **Vidéosurveillance (`#videosurveillance`)** — étude, plan de pose, PoE, NVR,
-   accès mobile, maintenance et zones d'intervention.
-10. **FAQ (`#faq`)** — délais, SEO, reprise de l'existant, propriété des accès,
-    interventions hors Abidjan et maintenance.
-11. **Contact (`#contact`)** — formulaire pré-rempli vers WhatsApp, WhatsApp,
-    e-mail et localisation.
-12. **CTA final** — prise de rendez-vous de 15 minutes.
-13. **Footer** — services, réalisations, contact et rappel de positionnement.
+   **cinq axes** (Infrastructure, Réseaux, Data, Web, Acquisition) en cartes
+   larges, avec avance automatique (2,6 s d'arrêt + 0,6 s de glissade), pause,
+   flèches, compteur, barre de progression, molette, glisser et clavier.
+3. **L'agence (`#agence`)** — qui nous sommes, puis les quatre principes :
+   propriété, devis clair, langage simple, mesure des résultats.
+4. **Services en aperçu (`#services`)** — les **quatre familles** (Web, Data,
+   Acquisition, Infrastructure), chacune avec ses trois prestations et un lien
+   vers son ancre du sommaire. Le détail vit sur `services/`.
+5. **Projets en aperçu (`#realisations`)** — deux cartes (FinaTrack, VoxNote)
+   avec démo et lien vers l'étude de cas, puis un bouton vers `nos-projets.html`.
+6. **Chiffres** — délai de réponse, huit services, sur-mesure, interlocuteur unique.
+7. **Ce que nous couvrons (`#couverture`)** — être trouvé, décider juste, tenir
+   en ligne, voir et revoir ; puis zone d'intervention, taille des clients et
+   propriété des accès.
+8. **Méthode (`#methode`)** — quatre étapes, du cadrage à la mesure.
+9. **FAQ (`#faq`)** — six questions, une seule réponse ouverte à la fois.
+10. **Contact (`#contact`)** — formulaire e-mail (PHP + SMTP), WhatsApp, téléphone.
+11. **Appel à l'action final**, puis pied de page complet (8 services, l'agence,
+   contact).
 
 ## Fonctionnalités
 
 | Domaine | Détail |
 | --- | --- |
-| Navigation | Barre fixe, progression de lecture, menu mobile, liens actifs selon la section visible, disparition au scroll descendant |
+| Navigation | Menu identique sur les 12 pages (Accueil · Nos services · Nos projets · À propos · Contact), `aria-current` sur la page courante, barre fixe, progression de lecture, menu mobile, disparition au scroll descendant |
 | Thème | Bascule clair / sombre, préférence système par défaut, choix mémorisé dans `localStorage` |
 | Révélations | Animation d'apparition via `IntersectionObserver` |
 | Compteurs | Chiffres du bandeau KPI animés à l'arrivée dans le viewport |
-| Projets | Filtres Web / Applications / Jeux, vignettes, lightbox clavier et tactile |
+| Projets | Accueil : deux cartes en aperçu. Page projets : quatre études de cas (contexte, travail, résultat), vignettes, lightbox clavier et tactile |
+| Familles | Quatre cartes cliquables sur l'accueil, chacune vers son ancre du sommaire des services |
 | Carrousel des domaines | Avance automatique (2,6 s d'arrêt par carte + 0,6 s de transition, retour au début en fin de liste), pause au survol / focus / molette / glisser, bouton pause-lecture, alignement par carte (`scroll-snap`), compteur et barre de progression |
 | FAQ | Accordéon natif (`details` / `summary`), une réponse ouverte à la fois |
 | Formulaire | Validation navigateur, normalisation du téléphone, message WhatsApp pré-rempli, lien de secours si l'onglet est bloqué |

@@ -118,6 +118,9 @@
     }
 
     /* Lien de navigation actif en fonction de la section visible */
+    /* Sur l'accueil, les entrées de menu pointent vers d'autres pages : le lien
+       actif est alors posé dans le HTML (aria-current). Ici, on ne gère que les
+       ancres internes (mode « une seule page »). */
     var sectionLinks = $$('.nav__links a[href^="#"]');
     var sections = sectionLinks
         .map(function (link) { return document.getElementById(link.getAttribute("href").slice(1)); })
@@ -1039,6 +1042,8 @@
     $$('a[href^="#"]').forEach(function (link) {
         link.addEventListener("click", function (e) {
             var id = link.getAttribute("href");
+            /* Un lien du type index.html#contact reste un lien normal : on ne
+               l'intercepte pas, sinon il ne quitterait pas la page courante. */
             if (!id || id === "#" || id.length < 2) return;
             var target = document.getElementById(id.slice(1));
             if (!target) return;

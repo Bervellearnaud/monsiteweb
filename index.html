@@ -72,6 +72,8 @@
         <symbol id="i-cctv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 13.5 5l2.6 6-10.5 3.5z"/><path d="m6 16 1.5 4"/><path d="M17.5 7.5 21 6.4"/><path d="M16.1 11.2 18 14l2-1"/><circle cx="5.5" cy="12.4" r="1"/></symbol>
         <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 5 13h5l-1 9 8-11h-5l1-9Z"/></symbol>
         <symbol id="i-router" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="13" width="19" height="7" rx="2"/><path d="M6.5 16.5h.01M10 16.5h.01"/><path d="M12 9.5V6"/><path d="M8.5 6.5a5 5 0 0 1 7 0"/><path d="M6 4a8 8 0 0 1 12 0"/></symbol>
+        <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5 3.5 6.8v13L9 17.5l6 2.5 5.5-2.3v-13L15 7 9 4.5Z"/><path d="M9 4.5v13M15 7v13"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16.5 5.2A3.2 3.2 0 0 1 17 11.4"/><path d="M17.6 14.9c2 .7 3.4 2.4 3.4 4.6"/></symbol>
         <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h10.5v9H2.5z"/><path d="M13 9.5h4l3 3v3h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/><path d="M8.3 17.5h6.4"/></symbol>
         <symbol id="i-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a3.8 3.8 0 0 1 5.2 4.9l-9.6 9.6a2.4 2.4 0 0 1-3.4-3.4l9.6-9.6"/><path d="M8.2 3.5 5 6.7a2 2 0 0 0 0 2.8l2 2 4.6-4.6-2-2a2 2 0 0 0-1.4-.6Z"/></symbol>
         <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
@@ -113,11 +115,11 @@
         </a>
 
         <nav class="nav__links" aria-label="Navigation principale">
-            <a href="#services">Services</a>
-            <a href="nos-projets.html">Projets</a>
+            <a href="index.html" aria-current="page">Accueil</a>
+            <a href="services/index.html">Nos services</a>
+            <a href="nos-projets.html">Nos projets</a>
             <a href="a-propos.html">À propos</a>
-            <a href="#videosurveillance">Vidéosurveillance</a>
-            <a href="#faq">FAQ</a>
+            <a href="index.html#contact">Contact</a>
         </nav>
 
         <div class="nav__actions">
@@ -125,7 +127,7 @@
                 <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
                 <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
             </button>
-            <a class="btn btn--primary btn--sm" href="#contact">
+            <a class="btn btn--primary btn--sm" href="index.html#contact">
                 Démarrer un projet
                 <svg aria-hidden="true"><use href="#i-arrow-r"/></svg>
             </a>
@@ -138,12 +140,11 @@
 </header>
 
 <nav class="mnav" id="mobileNav" aria-label="Navigation mobile">
-    <a href="#services">Services</a>
-    <a href="nos-projets.html">Projets</a>
+    <a href="index.html" aria-current="page">Accueil</a>
+    <a href="services/index.html">Nos services</a>
+    <a href="nos-projets.html">Nos projets</a>
     <a href="a-propos.html">À propos</a>
-    <a href="#videosurveillance">Vidéosurveillance</a>
-    <a href="#faq">FAQ</a>
-    <a href="#contact">Contact</a>
+    <a href="index.html#contact">Contact</a>
     <a class="btn btn--wa" href="#" data-wa="Bonjour TechZen, je souhaite discuter de mon projet.">
         <svg aria-hidden="true"><use href="#i-whatsapp"/></svg> Discuter sur WhatsApp
     </a>
@@ -156,21 +157,21 @@
     <div class="hero__grid" aria-hidden="true"></div>
     <div class="wrap hero__inner">
         <div class="hero__copy">
-            <span class="eyebrow"><i class="eyebrow__dot"></i> Agence digitale &amp; infrastructure — Abidjan</span>
-            <h1>Créez un site web <em class="grad-text">à votre image</em>, performant et sur&#8209;mesure.</h1>
+            <span class="eyebrow"><i class="eyebrow__dot"></i> Agence digitale ivoirienne — Abidjan</span>
+            <h1>TechZen donne aux entreprises <em class="grad-text">une vraie prise sur le web</em>.</h1>
             <p class="hero__sub">
-                Nous concevons des sites et des boutiques en ligne qui <strong>vous amènent des clients</strong> :
-                design soigné, référencement naturel travaillé, données exploitées.
-                Et parce qu'un site repose sur une infrastructure solide, nous installons aussi vos réseaux,
-                votre Windows Server et vos caméras de vidéosurveillance.
+                Nous concevons des sites, des boutiques et des applications qui <strong>amènent des clients</strong>,
+                nous travaillons leur référencement, nous exploitons les données qui en sortent — et nous
+                installons l'infrastructure qui fait tenir le tout : réseaux, serveurs, caméras.
+                Une seule équipe, de la première visite jusqu'au câblage de vos locaux.
             </p>
             <div class="hero__cta">
-                <a class="btn btn--primary btn--lg" href="#realisations">
-                    Voir nos réalisations
+                <a class="btn btn--primary btn--lg" href="nos-projets.html">
+                    Voir nos projets
                     <svg aria-hidden="true"><use href="#i-arrow-r"/></svg>
                 </a>
-                <a class="btn btn--ghost btn--lg" href="#contact">
-                    Demander un devis
+                <a class="btn btn--ghost btn--lg" href="services/index.html">
+                    Découvrir nos services
                 </a>
             </div>
             <div class="hero__meta">
@@ -288,147 +289,166 @@
     <div class="tech-scrollbar" aria-hidden="true"><i data-carousel-progress></i></div>
 </section>
 
-<!-- ====================== SERVICES ====================== -->
-<section class="section" id="services">
+
+<!-- ====================== L'AGENCE ====================== -->
+<section class="section" id="agence">
+    <div class="wrap split split--tight">
+        <div>
+            <span class="eyebrow" data-reveal><i class="eyebrow__dot"></i> Qui sommes-nous</span>
+            <h2 class="h-sec h-sec--stacked" data-reveal>
+                Une agence ivoirienne,<br><span class="grad-text">le web et le terrain</span>.
+            </h2>
+        </div>
+        <div>
+            <p class="lede" data-reveal>
+                TechZen est une agence digitale basée à Abidjan. Notre conviction est simple : une entreprise
+                n'a pas besoin d'être « digitale », elle a besoin d'être <strong>visible</strong>,
+                <strong>joignable</strong> et <strong>bien outillée</strong>.
+            </p>
+            <p class="lede" data-reveal style="--d:80ms">
+                Beaucoup de structures existent en ligne uniquement par une page sociale : pas de nom de
+                domaine, pas de site à elles, aucun moyen d'être trouvées sur Google. Nous comblons cet écart,
+                des deux côtés : le site que vos clients voient et l'infrastructure qui le fait tourner.
+            </p>
+            <div class="hero__cta" data-reveal style="--d:140ms">
+                <a class="btn btn--primary" href="a-propos.html">
+                    En savoir plus sur l'agence
+                    <svg aria-hidden="true"><use href="#i-arrow-r"/></svg>
+                </a>
+                <a class="btn btn--ghost" href="nos-projets.html">Voir nos projets</a>
+            </div>
+        </div>
+    </div>
+
     <div class="wrap">
-        <div class="sec-head sec-head--split">
-            <div>
-                <span class="eyebrow" data-reveal><i class="eyebrow__dot"></i> Nos expertises</span>
-                <h2 class="h-sec h-sec--intro" style="--d:60ms" data-reveal>
-                    Du site web au réseau,<br><span class="grad-text">une seule équipe.</span>
-                </h2>
-            </div>
-            <div data-reveal style="--d:120ms">
-                <p class="lede">
-                    Un site web n'est qu'une partie du travail. Pour qu'il <strong>rapporte</strong>, il faut
-                    qu'on le trouve, qu'il rassure et qu'il reste en ligne : le référencement, la base de
-                    données et le réseau comptent autant que le design. C'est pourquoi nous traitons
-                    l'ensemble — de la première visite jusqu'au câblage de vos locaux.
-                </p>
-            </div>
-        </div>
-
-        <div class="services">
-            <article class="svc" data-reveal style="--d:0ms">
-                <span class="svc__ico"><svg aria-hidden="true"><use href="#i-code"/></svg></span>
-                <h3>Création de sites &amp; applications web</h3>
-                <p>Des interfaces modernes, rapides et pensées pour convertir, développées sur-mesure.</p>
-                <ul class="svc__list">
-                    <li>Sites vitrines &amp; portfolios</li>
-                    <li>Applications web métier &amp; PWA installables</li>
-                    <li>Design responsive et accessible</li>
-                </ul>
-                <a class="svc__link" href="services/creation-site-web.html">Voir la création de site web <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-                <a class="svc__link" href="services/application-web.html">Voir les applications <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-                <a class="svc__link" href="services/creation-site-web.html">Voir la création de site web <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-                <a class="svc__link" href="services/application-web.html">Voir les applications <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+        <div class="steps steps--4">
+            <article class="step" data-reveal style="--d:0ms">
+                <span class="step__num">01</span>
+                <h3>Vous restez propriétaire</h3>
+                <p>Domaine, hébergement, code, données et licences sont à votre nom. Aucun verrouillage.</p>
             </article>
-
-            <article class="svc" data-reveal style="--d:70ms">
-                <span class="svc__ico"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
-                <h3>Référencement &amp; acquisition de clients</h3>
-                <p>Être visible au bon moment, sur les bonnes requêtes, pour générer de vraies demandes.</p>
-                <ul class="svc__list">
-                    <li>Audit SEO technique &amp; sémantique</li>
-                    <li>SEO local (Abidjan &amp; Côte d'Ivoire)</li>
-                    <li>Fiches Google Business &amp; annuaires</li>
-                </ul>
-                <a class="svc__link" href="services/referencement-seo.html">Voir le référencement <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-                <a class="svc__link" href="services/referencement-seo.html">Voir le référencement <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+            <article class="step" data-reveal style="--d:70ms">
+                <span class="step__num">02</span>
+                <h3>Un devis clair</h3>
+                <p>Le périmètre est écrit avant de commencer, les ajouts sont chiffrés avant d'être faits.</p>
             </article>
-
-            <article class="svc" data-reveal style="--d:140ms">
-                <span class="svc__ico"><svg aria-hidden="true"><use href="#i-cart"/></svg></span>
-                <h3>Sites e-commerce</h3>
-                <p>Une boutique en ligne rapide, claire, et surtout trouvable : le SEO appliqué à la vente.</p>
-                <ul class="svc__list">
-                    <li>Catalogue, panier, paiement mobile money</li>
-                    <li>Fiches produits optimisées pour Google</li>
-                    <li>Parcours d'achat sans friction</li>
-                </ul>
-                <a class="svc__link" href="services/site-e-commerce.html">Voir l'e-commerce <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-                <a class="svc__link" href="services/site-e-commerce.html">Voir l'e-commerce <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+            <article class="step" data-reveal style="--d:140ms">
+                <span class="step__num">03</span>
+                <h3>On parle français</h3>
+                <p>Chaque livrable est expliqué en langage courant : vous décidez sans être informaticien.</p>
             </article>
-
-            <article class="svc" data-reveal style="--d:0ms">
-                <span class="svc__ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
-                <h3>Analyse de données</h3>
-                <p>Vos données ne dorment plus : nous les transformons en indicateurs et en décisions.</p>
-                <ul class="svc__list">
-                    <li>Tableaux de bord &amp; KPI sur-mesure</li>
-                    <li>Rapports automatiques (ventes, trafic, terrain)</li>
-                    <li>Nettoyage, fiabilisation et suivi</li>
-                </ul>
-                <a class="svc__link" href="services/analyse-de-donnees.html">Voir l'analyse de données <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-                <a class="svc__link" href="services/analyse-de-donnees.html">Voir l'analyse de données <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+            <article class="step" data-reveal style="--d:210ms">
+                <span class="step__num">04</span>
+                <h3>On mesure, puis on ajuste</h3>
+                <p>Trafic, demandes reçues, fiabilité des chiffres : on regarde les résultats ensemble.</p>
             </article>
-
-            <article class="svc" data-reveal style="--d:70ms">
-                <span class="svc__ico"><svg aria-hidden="true"><use href="#i-network"/></svg></span>
-                <h3>Réseaux informatiques</h3>
-                <p>Nous améliorons un réseau existant ou mettons en place une infrastructure neuve, propre et documentée.</p>
-                <ul class="svc__list">
-                    <li>Audit et refonte du réseau existant</li>
-                    <li>Wi-Fi, VLAN, VPN, pare-feu, câblage</li>
-                    <li>Partage de fichiers &amp; accès distant sécurisé</li>
-                </ul>
-                <a class="svc__link" href="services/reseau-informatique.html">Voir les réseaux <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-            </article>
-
-            <article class="svc" data-reveal style="--d:140ms">
-                <span class="svc__ico"><svg aria-hidden="true"><use href="#i-server"/></svg></span>
-                <h3>Windows Server &amp; vidéosurveillance</h3>
-                <p>Le socle qui fait tourner l'entreprise : comptes, droits, sauvegardes et surveillance des lieux.</p>
-                <ul class="svc__list">
-                    <li>Windows Server : AD, DNS, DHCP, GPO, partages</li>
-                    <li>Caméras IP, NVR et consultation à distance</li>
-                    <li>Sauvegardes &amp; stratégie de sécurité</li>
-                </ul>
-                <a class="svc__link" href="services/installation-logiciel-serveur.html">Voir les serveurs <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-            </article>
-        </div>
-
-        <div class="also" data-reveal>
-            <strong>Et aussi :</strong>
-            <div class="chips">
-                <span class="chip"><svg><use href="#i-globe"/></svg> Nom de domaine &amp; hébergement</span>
-                <span class="chip"><svg><use href="#i-lock"/></svg> Certificat HTTPS</span>
-                <span class="chip"><svg><use href="#i-gauge"/></svg> Optimisation des performances</span>
-                <span class="chip"><svg><use href="#i-shield"/></svg> Maintenance &amp; mises à jour</span>
-                <span class="chip"><svg><use href="#i-spark"/></svg> Identité visuelle</span>
-                <span class="chip"><svg><use href="#i-monitor"/></svg> Formation &amp; prise en main</span>
-            </div>
         </div>
     </div>
 </section>
 
-<!-- ====================== RÉALISATIONS ====================== -->
-<section class="section section--tint" id="realisations">
+<!-- ====================== SERVICES (APERÇU) ====================== -->
+<section class="section section--tint" id="services">
     <div class="wrap">
-        <div class="sec-head sec-head--center" data-reveal>
-            <span class="eyebrow"><i class="eyebrow__dot"></i> Réalisations</span>
-            <h2 class="h-sec">Des projets réels, <span class="grad-text">en production</span>.</h2>
-            <p class="lede">
-                Applications web et mobiles, jeux, outils de pilotage : chaque projet est unique.
-                Testez-les directement ici — les démos s'ouvrent dans votre navigateur, sans compte.
-            </p>
+        <div class="sec-head sec-head--split">
+            <div>
+                <span class="eyebrow" data-reveal><i class="eyebrow__dot"></i> Nos services</span>
+                <h2 class="h-sec h-sec--intro" style="--d:60ms" data-reveal>
+                    Huit prestations,<br><span class="grad-text">quatre familles</span>.
+                </h2>
+            </div>
+            <div data-reveal style="--d:120ms">
+                <p class="lede">
+                    Le site que vos clients voient, le référencement qui les amène, les données qui vous
+                    éclairent et l'infrastructure qui fait tenir l'ensemble. Chaque prestation a sa page
+                    détaillée : ce qu'elle comprend, pour qui, comment nous procédons.
+                </p>
+            </div>
         </div>
 
-        <div class="filters" role="group" aria-label="Filtrer les réalisations" data-reveal>
-            <button class="filter is-active" type="button" data-filter="all">Tous les projets</button>
-            <button class="filter" type="button" data-filter="web">Web &amp; PWA</button>
-            <button class="filter" type="button" data-filter="app">Applications &amp; data</button>
-            <button class="filter" type="button" data-filter="game">Expériences interactives</button>
+        <div class="families">
+            <a class="family" href="services/index.html#web" data-reveal>
+                <span class="svc__ico"><svg aria-hidden="true"><use href="#i-code"/></svg></span>
+                <h3>Web</h3>
+                <p>Sites vitrines, boutiques en ligne et applications métier sur-mesure.</p>
+                <ul class="family__list">
+                    <li>Création de site web</li>
+                    <li>Sites e-commerce</li>
+                    <li>Applications web &amp; PWA</li>
+                </ul>
+                <span class="family__more">Les 3 prestations web <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+            </a>
+
+            <a class="family" href="services/index.html#data" data-reveal style="--d:70ms">
+                <span class="svc__ico"><svg aria-hidden="true"><use href="#i-db"/></svg></span>
+                <h3>Data</h3>
+                <p>Vos données consolidées, nettoyées et transformées en décisions.</p>
+                <ul class="family__list">
+                    <li>Tableaux de bord sur-mesure</li>
+                    <li>Rapports automatiques</li>
+                    <li>Fiabilisation des chiffres</li>
+                </ul>
+                <span class="family__more">Voir l'analyse de données <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+            </a>
+
+            <a class="family" href="services/index.html#acquisition" data-reveal style="--d:140ms">
+                <span class="svc__ico"><svg aria-hidden="true"><use href="#i-trend"/></svg></span>
+                <h3>Acquisition</h3>
+                <p>Être trouvé au bon moment, sur les bonnes requêtes, par les bons clients.</p>
+                <ul class="family__list">
+                    <li>Audit SEO technique</li>
+                    <li>Contenus &amp; mots-clés</li>
+                    <li>SEO local &amp; fiche Google</li>
+                </ul>
+                <span class="family__more">Voir le référencement <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+            </a>
+
+            <a class="family" href="services/index.html#infrastructure" data-reveal style="--d:210ms">
+                <span class="svc__ico"><svg aria-hidden="true"><use href="#i-network"/></svg></span>
+                <h3>Infrastructure</h3>
+                <p>Réseaux, serveurs et caméras : le socle qui fait tourner l'entreprise.</p>
+                <ul class="family__list">
+                    <li>Réseaux &amp; Wi-Fi professionnel</li>
+                    <li>Vidéosurveillance IP</li>
+                    <li>Windows Server &amp; sauvegardes</li>
+                </ul>
+                <span class="family__more">Voir l'infrastructure <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+            </a>
         </div>
 
-        <div class="projects" id="projects">
-            <!-- FinaTrack (projet vedette) -->
-            <article class="project" data-cat="app web" data-reveal style="--d:0ms">
+        <p class="families__cta" data-reveal>
+            <a class="btn btn--primary btn--lg" href="services/index.html">
+                Voir les huit services
+                <svg aria-hidden="true"><use href="#i-arrow-r"/></svg>
+            </a>
+        </p>
+    </div>
+</section>
+
+<!-- ====================== RÉALISATIONS (APERÇU) ====================== -->
+<section class="section" id="realisations">
+    <div class="wrap">
+        <div class="sec-head sec-head--split">
+            <div>
+                <span class="eyebrow" data-reveal><i class="eyebrow__dot"></i> Réalisations</span>
+                <h2 class="h-sec" data-reveal>Des projets réels, <span class="grad-text">testables ici</span>.</h2>
+            </div>
+            <div data-reveal style="--d:80ms">
+                <p class="lede">
+                    Pas de maquettes en trompe-l'œil : chaque démo s'ouvre dans votre navigateur, sans
+                    compte et sans installation. Deux exemples ci-dessous, les quatre projets détaillés
+                    sur la page dédiée.
+                </p>
+            </div>
+        </div>
+
+        <div class="projects projects--2">
+            <article class="project" data-reveal>
                 <div class="project__media">
                     <img src="assets/img/finatrack-cover.webp" alt="FinaTrack CI — tableau de bord budgétaire sur ordinateur et mobile" loading="lazy" width="1200" height="675" data-main>
                     <a class="project__open" href="demo/finatrack.html">
                         <svg aria-hidden="true"><use href="#i-play"/></svg> Ouvrir la démo
-                    </a>                    <button class="zoom-btn" type="button" data-zoom aria-label="Agrandir les visuels">
+                    </a>
+                    <button class="zoom-btn" type="button" data-zoom aria-label="Agrandir les visuels">
                         <svg aria-hidden="true"><use href="#i-search"/></svg>
                     </button>
                 </div>
@@ -440,31 +460,24 @@
                     <p>
                         Application de pilotage budgétaire pensée pour Abidjan : solde réel, budgets,
                         épargne, analyses par catégorie et saisie vocale des dépenses. Un exemple concret
-                        de ce que nous faisons en <strong>analyse de données utiles au quotidien</strong> —
-                        chiffres clairs, décisions immédiates.
+                        de ce que nous faisons en <strong>analyse de données utiles au quotidien</strong>.
                     </p>
-                    <div class="project__thumbs">
-                        <button type="button" data-full="assets/img/finatrack-analyses.webp" data-caption="FinaTrack — écran d'analyse des dépenses"><img src="assets/img/finatrack-analyses.webp" alt="FinaTrack — écran d'analyse des dépenses" loading="lazy"></button>
-                        <button type="button" data-full="assets/img/finatrack-mobile.webp" data-caption="FinaTrack — versions mobiles accueil, budget et épargne"><img src="assets/img/finatrack-mobile.webp" alt="FinaTrack — versions mobiles accueil, budget et épargne" loading="lazy"></button>
-                    </div>
                     <div class="project__actions">
                         <a class="link-btn link-btn--solid" href="demo/finatrack.html">
                             <svg aria-hidden="true"><use href="#i-play"/></svg> Tester l'application
                         </a>
-                        <a class="link-btn" href="https://finnatrack.netlify.app" target="_blank" rel="noopener noreferrer">
-                            Ouvrir en ligne <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                        </a>
+                        <a class="link-btn" href="nos-projets.html#finatrack">Étude de cas <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
                     </div>
                 </div>
             </article>
 
-            <!-- VoxNote -->
-            <article class="project" data-cat="web app" data-reveal style="--d:70ms">
+            <article class="project" data-reveal style="--d:70ms">
                 <div class="project__media">
                     <img src="assets/img/voxnote-cover.webp" alt="VoxNote — application de prise de notes vocales sur ordinateur et mobile" loading="lazy" width="1200" height="675" data-main>
                     <a class="project__open" href="demo/voxnote/">
                         <svg aria-hidden="true"><use href="#i-play"/></svg> Ouvrir la démo
-                    </a>                    <button class="zoom-btn" type="button" data-zoom aria-label="Agrandir les visuels">
+                    </a>
+                    <button class="zoom-btn" type="button" data-zoom aria-label="Agrandir les visuels">
                         <svg aria-hidden="true"><use href="#i-search"/></svg>
                     </button>
                 </div>
@@ -476,118 +489,24 @@
                     <p>
                         Prendre des notes au clavier, à la voix en temps réel ou en photos annotées.
                         Une PWA installable, synchronisée et sécurisée : l'exemple parfait d'une
-                        application métier sur-mesure.
+                        <strong>application métier sur-mesure</strong>.
                     </p>
-                    <div class="project__thumbs">
-                        <button type="button" data-full="assets/img/voxnote-mobile.webp" data-caption="VoxNote — dictée vocale et partage WhatsApp"><img src="assets/img/voxnote-mobile.webp" alt="VoxNote — dictée vocale et partage WhatsApp" loading="lazy"></button>
-                        <button type="button" data-full="assets/img/voxnote-auth.webp" data-caption="VoxNote — connexion, capture photo et installation PWA"><img src="assets/img/voxnote-auth.webp" alt="VoxNote — connexion, capture photo et installation PWA" loading="lazy"></button>
-                    </div>
                     <div class="project__actions">
                         <a class="link-btn link-btn--solid" href="demo/voxnote/">
                             <svg aria-hidden="true"><use href="#i-play"/></svg> Tester la démo
                         </a>
-                        <a class="link-btn" href="https://voxxnote.netlify.app/" target="_blank" rel="noopener noreferrer">
-                            Ouvrir en ligne <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Paintball 2D -->
-            <article class="project project--poster" data-cat="game web" data-reveal style="--d:140ms">
-                <div class="project__media">
-                    <picture>
-                        <source media="(max-width: 620px)" srcset="assets/img/paintball-cover-tall.webp" width="880" height="1100">
-                        <img src="assets/img/paintball-cover.webp" alt="PAINTBALL 2D — Splat Arena : affiche de présentation, arène vue de dessus sur ordinateur et écran d'accueil sur tablette" loading="lazy" width="1200" height="675" data-main>
-                    </picture>
-                    <a class="project__open" href="demo/splat-arena.html">
-                        <svg aria-hidden="true"><use href="#i-play"/></svg> Jouer maintenant
-                    </a>                    <button class="zoom-btn" type="button" data-zoom aria-label="Agrandir les visuels">
-                        <svg aria-hidden="true"><use href="#i-search"/></svg>
-                    </button>
-                </div>
-                <div class="project__body">
-                    <div class="project__head">
-                        <span class="project__badge">Jouable ici</span>
-                    </div>
-                    <h3>PAINTBALL 2D — Splat Arena</h3>
-                    <p>
-                        Un arcade nerveux jouable au clavier, au tactile et à la manette, optimisé
-                        pour tenir dans un seul fichier. La preuve qu'une expérience interactive
-                        peut être fluide, légère et amusante.
-                    </p>
-                    <div class="project__thumbs">
-                        <button type="button" data-full="assets/img/paintball-pc.webp" data-caption="PAINTBALL 2D — version PC : poste de jeu, clavier et souris"><img src="assets/img/paintball-pc.webp" alt="PAINTBALL 2D — version PC sur poste de jeu" loading="lazy"></button>
-                        <button type="button" data-full="assets/img/paintball-reel.webp" data-caption="PAINTBALL 2D — vue réelle du jeu en pleine partie"><img src="assets/img/paintball-reel.webp" alt="PAINTBALL 2D — vue réelle du jeu en pleine partie" loading="lazy"></button>
-                        <button type="button" data-full="assets/img/paintball-mobile.webp" data-caption="PAINTBALL 2D — l'arène à portée de main sur mobile"><img src="assets/img/paintball-mobile.webp" alt="PAINTBALL 2D — présentation mobile : l'arène à portée de main" loading="lazy"></button>
-                    </div>
-                    <div class="project__actions">
-                        <a class="link-btn link-btn--solid" href="demo/splat-arena.html">
-                            <svg aria-hidden="true"><use href="#i-play"/></svg> Lancer le jeu
-                        </a>
-                        <a class="link-btn" href="https://painballvoom.netlify.app" target="_blank" rel="noopener noreferrer">
-                            Ouvrir en ligne <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Puzzle Studio -->
-            <article class="project project--poster" data-cat="game web" data-reveal style="--d:210ms">
-                <div class="project__media">
-                    <picture>
-                        <source media="(max-width: 620px)" srcset="assets/img/puzzle-cover-tall.webp" width="880" height="1100">
-                        <img src="assets/img/puzzle-cover.webp" alt="Puzzle Studio : affiche de présentation, partie sur ordinateur et version mobile" loading="lazy" width="1200" height="675" data-main>
-                    </picture>
-                    <a class="project__open" href="demo/puzzle/">
-                        <svg aria-hidden="true"><use href="#i-play"/></svg> Jouer maintenant
-                    </a>
-                    <button class="zoom-btn" type="button" data-zoom aria-label="Agrandir les visuels">
-                        <svg aria-hidden="true"><use href="#i-search"/></svg>
-                    </button>
-                </div>
-                <div class="project__body">
-                    <div class="project__head">
-                        <span class="project__badge">Jouable ici</span>
-                    </div>
-                    <h3>Puzzle Studio</h3>
-                    <p>
-                        Un jeu de puzzle complet, autonome et fonctionnel hors-ligne, avec images
-                        générées à la volée et six niveaux jusqu'à 1 296 pièces. Zéro dépendance,
-                        zéro friction.
-                    </p>
-                    <div class="project__thumbs">
-                        <button type="button" data-full="assets/img/puzzle-pc.webp" data-caption="Puzzle Studio — maquette multi-écrans : ordinateur et mobile côte à côte"><img src="assets/img/puzzle-pc.webp" alt="Puzzle Studio — maquette multi-écrans, ordinateur et mobile" loading="lazy"></button>
-                        <button type="button" data-full="assets/img/puzzle-mobile.webp" data-caption="Puzzle Studio — version mobile, grille 3×3 et pièces à placer"><img src="assets/img/puzzle-mobile.webp" alt="Puzzle Studio — version mobile, grille et pièces à placer" loading="lazy"></button>
-                    </div>
-                    <div class="project__actions">
-                        <a class="link-btn link-btn--solid" href="demo/puzzle/">
-                            <svg aria-hidden="true"><use href="#i-play"/></svg> Lancer le jeu
-                        </a>
-                        <a class="link-btn" href="https://mypuzzle.netlify.app" target="_blank" rel="noopener noreferrer">
-                            Ouvrir en ligne <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                        </a>
+                        <a class="link-btn" href="nos-projets.html#voxnote">Étude de cas <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
                     </div>
                 </div>
             </article>
         </div>
 
-        <p class="projects__note" data-reveal>
-            Les démos sont des copies de démonstration exécutées localement : vos essais restent dans votre navigateur.
-        </p>
         <p class="projects__cta" data-reveal>
             <a class="btn btn--primary btn--lg" href="nos-projets.html">
-                Voir tous nos projets
+                Voir les quatre projets
                 <svg aria-hidden="true"><use href="#i-arrow-r"/></svg>
             </a>
-            <span>Le détail de chaque projet : contexte, travail réalisé, résultat.</span>
-        </p>
-        <p class="projects__cta" data-reveal>
-            <a class="btn btn--primary btn--lg" href="nos-projets.html">
-                Voir tous nos projets
-                <svg aria-hidden="true"><use href="#i-arrow-r"/></svg>
-            </a>
-            <span>Le détail de chaque projet : contexte, travail réalisé, résultat.</span>
+            <span>Contexte, travail réalisé, résultat : chaque projet est détaillé.</span>
         </p>
     </div>
 </section>
@@ -616,79 +535,58 @@
     </div>
 </section>
 
-<!-- ====================== SEO / CROISSANCE ====================== -->
-<section class="section section--soft" id="croissance">
-    <div class="wrap split">
-        <div>
-            <span class="eyebrow" data-reveal><i class="eyebrow__dot"></i> Référencement &amp; croissance</span>
-            <h2 class="h-sec h-sec--stacked" data-reveal>
-                Un beau site ne suffit pas.<br><span class="grad-text">Il doit vous amener des clients.</span>
-            </h2>
-            <p class="lede" data-reveal>
-                Nous ne livrons pas un site « et puis voilà ». Nous travaillons la structure, les contenus
-                et les données pour que votre entreprise soit trouvée par les personnes qui cherchent
-                exactement ce que vous proposez.
+<!-- ====================== CE QUE NOUS COUVRONS ====================== -->
+<section class="section section--soft" id="couverture">
+    <div class="wrap">
+        <div class="sec-head sec-head--center" data-reveal>
+            <span class="eyebrow"><i class="eyebrow__dot"></i> De la première visite au câblage</span>
+            <h2 class="h-sec">Tout ce qu'il faut pour être <span class="grad-text">visible, utile et fiable</span></h2>
+            <p class="lede">
+                Un site qui rapporte repose sur trois choses : être trouvé, être fiable, rester en ligne.
+                Nous traitons les trois, avec la même équipe.
             </p>
-            <ul class="checks" data-reveal style="--d:80ms">
-                <li>
-                    <svg aria-hidden="true"><use href="#i-check"/></svg>
-                    <span>
-                        <strong>Être trouvé sur Google</strong>
-                        <span>Recherche de mots-clés, balises, contenus, maillage interne et suivi dans Search Console.</span>
-                    </span>
-                </li>
-                <li>
-                    <svg aria-hidden="true"><use href="#i-check"/></svg>
-                    <span>
-                        <strong>Attirer une clientèle locale</strong>
-                        <span>SEO local, fiche Google Business, pages par ville ou par service, avis clients.</span>
-                    </span>
-                </li>
-                <li>
-                    <svg aria-hidden="true"><use href="#i-check"/></svg>
-                    <span>
-                        <strong>Transformer les visites en demandes</strong>
-                        <span>Parcours clairs, appels à l'action, formulaires et WhatsApp intégrés, pages rapides.</span>
-                    </span>
-                </li>
-                <li>
-                    <svg aria-hidden="true"><use href="#i-check"/></svg>
-                    <span>
-                        <strong>Le même travail sur votre boutique en ligne</strong>
-                        <span>Fiches produits optimisées, catégories structurées, données produit et tunnels d'achat.</span>
-                    </span>
-                </li>
-            </ul>
-            <div class="hero__cta hero__cta--spaced" style="--d:140ms" data-reveal>
-                <a class="btn btn--primary" href="#contact">Auditer mon site <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-                <a class="btn btn--ghost" href="#realisations">Voir nos réalisations</a>
-            </div>
         </div>
 
-        <div class="panel" data-reveal style="--d:100ms">
-            <div class="panel__head">
-                <strong>Trafic organique</strong>
-                <span><i></i> Données de suivi</span>
+        <div class="offer-grid">
+            <a class="offer offer--link" href="services/referencement-seo.html" data-reveal>
+                <span class="svc__ico"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+                <h3>Être trouvé</h3>
+                <p>Audit technique, mots-clés, contenus, SEO local et fiche Google : la visibilité se travaille, elle ne s'improvise pas.</p>
+                <span class="offer__more">Référencement &amp; acquisition <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+            </a>
+            <a class="offer offer--link" href="services/analyse-de-donnees.html" data-reveal style="--d:70ms">
+                <span class="svc__ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
+                <h3>Décider juste</h3>
+                <p>Vos ventes, votre stock et vos demandes consolidés dans des tableaux de bord lisibles, avec des chiffres vérifiés.</p>
+                <span class="offer__more">Analyse de données <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+            </a>
+            <a class="offer offer--link" href="services/reseau-informatique.html" data-reveal style="--d:140ms">
+                <span class="svc__ico"><svg aria-hidden="true"><use href="#i-network"/></svg></span>
+                <h3>Tenir en ligne</h3>
+                <p>Câblage, Wi-Fi professionnel, VLAN, VPN, serveurs Windows et sauvegardes testées : le socle, documenté.</p>
+                <span class="offer__more">Réseaux &amp; serveurs <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+            </a>
+            <a class="offer offer--link" href="services/videosurveillance.html" data-reveal style="--d:210ms">
+                <span class="svc__ico"><svg aria-hidden="true"><use href="#i-cctv"/></svg></span>
+                <h3>Voir et revoir</h3>
+                <p>Caméras IP, plan de pose, enregistreur dimensionné et accès mobile nominatif. Les images restent chez vous.</p>
+                <span class="offer__more">Vidéosurveillance <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+            </a>
+        </div>
+
+        <div class="checks checks--grid checks--grid-3" data-reveal style="--d:80ms">
+            <div class="checks__card">
+                <svg aria-hidden="true"><use href="#i-map"/></svg>
+                <span><strong>Abidjan et toute la Côte d'Ivoire</strong><span>Web, data et SEO à distance ; réseau, serveurs et caméras sur site, après un premier échange.</span></span>
             </div>
-            <div class="growth" role="img" aria-label="Histogramme illustrant la progression du trafic organique sur huit mois">
-                <i style="--h:26%;--d:0ms"></i>
-                <i style="--h:34%;--d:60ms"></i>
-                <i style="--h:31%;--d:120ms"></i>
-                <i style="--h:45%;--d:180ms"></i>
-                <i style="--h:58%;--d:240ms"></i>
-                <i style="--h:66%;--d:300ms"></i>
-                <i style="--h:81%;--d:360ms"></i>
-                <i style="--h:96%;--d:420ms"></i>
+            <div class="checks__card">
+                <svg aria-hidden="true"><use href="#i-users"/></svg>
+                <span><strong>PME et grandes entreprises</strong><span>Une équipe de trois personnes ou plusieurs dizaines de salariés : seul le périmètre change.</span></span>
             </div>
-            <div class="panel__legend"><span>M1</span><span>M2</span><span>M3</span><span>M4</span><span>M5</span><span>M6</span><span>M7</span><span>M8</span></div>
-            <div class="panel__stats">
-                <div class="panel__stat"><small>Visibilité</small><strong>+128 %</strong><em>8 mois</em></div>
-                <div class="panel__stat"><small>Demandes</small><strong>×2,4</strong><em>entrantes</em></div>
-                <div class="panel__stat"><small>Coût / lead</small><strong>−41 %</strong><em>vs pub</em></div>
+            <div class="checks__card">
+                <svg aria-hidden="true"><use href="#i-shield"/></svg>
+                <span><strong>Vous gardez le contrôle</strong><span>Domaine, code et données à votre nom, documentation remise, accès révocables.</span></span>
             </div>
-            <p style="font-size:.72rem;color:var(--muted);margin:0">
-                Illustration d'un accompagnement type. Les résultats dépendent du secteur, de la concurrence et du point de départ.
-            </p>
         </div>
     </div>
 </section>
@@ -723,162 +621,6 @@
                 <h3>Mesure &amp; amélioration</h3>
                 <p>Tableaux de bord, rapports et ajustements continus : on regarde les chiffres, on corrige, on progresse.</p>
             </article>
-        </div>
-    </div>
-</section>
-
-<!-- ====================== INFRASTRUCTURE ====================== -->
-<section class="section section--tint" id="infrastructure">
-    <div class="wrap">
-        <div class="sec-head sec-head--center" data-reveal>
-            <span class="eyebrow"><i class="eyebrow__dot"></i> Infrastructure &amp; sécurité</span>
-            <h2 class="h-sec">Un site rapide a besoin<br><span class="grad-text">d'un réseau solide.</span></h2>
-            <p class="lede">
-                Nous intervenons aussi sur le terrain : là où sont vos postes, votre serveur et vos caméras.
-                Que votre réseau existe déjà ou qu'il soit à créer, nous le concevons, le sécurisons et le documentons.
-            </p>
-        </div>
-
-        <div class="checks checks--grid checks--grid-3" data-reveal style="--d:80ms">
-            <div class="checks__card">
-                <svg aria-hidden="true"><use href="#i-network"/></svg>
-                <span><strong>Améliorer un réseau existant</strong><span>Audit, suppression des points faibles, segmentation, Wi-Fi couvrant, débit et stabilité.</span></span>
-            </div>
-            <div class="checks__card">
-                <svg aria-hidden="true"><use href="#i-globe"/></svg>
-                <span><strong>Mettre en place un nouveau réseau</strong><span>Étude, câblage, baie de brassage, switchs, adressage IP, partages et accès à distance.</span></span>
-            </div>
-            <div class="checks__card">
-                <svg aria-hidden="true"><use href="#i-server"/></svg>
-                <span><strong>Windows Server</strong><span>Installation, domaine Active Directory, comptes et droits, stratégies de groupe, impression, sauvegardes.</span></span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ====================== VIDÉOSURVEILLANCE ====================== -->
-<section class="section section--soft" id="videosurveillance">
-    <div class="wrap">
-        <div class="sec-head sec-head--center">
-            <span class="eyebrow" data-reveal><i class="eyebrow__dot"></i> Vidéosurveillance IP</span>
-            <h2 class="h-sec" data-reveal style="--d:60ms">
-                Voir, revoir,<br><span class="grad-text">et être prévenu.</span>
-            </h2>
-            <p class="lede" data-reveal style="--d:120ms">
-                Boutique, entrepôt, bureau, résidence ou chantier : nous concevons le plan de pose,
-                installons les caméras et l'enregistreur, puis configurons l'accès sécurisé
-                depuis votre téléphone. Les images restent chez vous, pas chez un tiers.
-            </p>
-        </div>
-
-        <div class="vs-band" data-reveal style="--d:160ms">
-            <span class="vs-band__ico"><svg aria-hidden="true"><use href="#i-camera"/></svg></span>
-            <div class="vs-band__txt">
-                <strong>Vidéosurveillance</strong>
-                <p>Choix et pose des caméras IP, configuration du NVR, consultation sécurisée depuis le téléphone.</p>
-            </div>
-            <a class="vs-band__cta" href="#contact">Demander un devis <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-        </div>
-
-        <div class="infra-grid">
-            <article class="infra-card" data-reveal>
-                <span class="svc__ico"><svg aria-hidden="true"><use href="#i-eye"/></svg></span>
-                <h3>Étude &amp; plan de pose</h3>
-                <p>Repérage des zones à couvrir, angles morts et distances de visionnage, avant le moindre forage.</p>
-                <ul class="svc__list">
-                    <li>Plan de couverture par zone</li>
-                    <li>Choix dôme, balle ou PTZ motorisée</li>
-                    <li>Vue nocturne &amp; qualité d'image</li>
-                </ul>
-            </article>
-
-            <article class="infra-card" data-reveal style="--d:70ms">
-                <span class="svc__ico"><svg aria-hidden="true"><use href="#i-poe"/></svg></span>
-                <h3>Pose &amp; câblage PoE</h3>
-                <p>Fixation soignée, câbles protégés et étanches, alimentation par le même câble réseau.</p>
-                <ul class="svc__list">
-                    <li>Passages de câbles discrets</li>
-                    <li>Switch PoE &amp; onduleur</li>
-                    <li>Caméras d'intérieur / extérieur</li>
-                </ul>
-            </article>
-
-            <article class="infra-card" data-reveal style="--d:140ms">
-                <span class="svc__ico"><svg aria-hidden="true"><use href="#i-server"/></svg></span>
-                <h3>Enregistrement &amp; stockage</h3>
-                <p>Un NVR correctement dimensionné, avec la durée de conservation conforme à votre besoin.</p>
-                <ul class="svc__list">
-                    <li>Disque dédié surveillance</li>
-                    <li>Rétention 7 à 30 jours</li>
-                    <li>Export des séquences</li>
-                </ul>
-            </article>
-
-            <article class="infra-card" data-reveal style="--d:0ms">
-                <span class="svc__ico"><svg aria-hidden="true"><use href="#i-lock"/></svg></span>
-                <h3>Accès mobile sécurisé</h3>
-                <p>Vos caméras sur votre téléphone, avec des accès nominatifs et révocables.</p>
-                <ul class="svc__list">
-                    <li>Application mobile &amp; web</li>
-                    <li>Alertes de mouvement</li>
-                    <li>Comptes séparés par utilisateur</li>
-                </ul>
-            </article>
-
-            <article class="infra-card" data-reveal style="--d:70ms">
-                <span class="svc__ico"><svg aria-hidden="true"><use href="#i-wifi"/></svg></span>
-                <h3>Caméras Wi-Fi &amp; sites isolés</h3>
-                <p>Quand câbler n'est pas possible ou trop coûteux, nous adaptons la solution.</p>
-                <ul class="svc__list">
-                    <li>Caméras sur batterie / solaire</li>
-                    <li>Liaison 4G ou satellite</li>
-                    <li>Site distant &amp; chantier</li>
-                </ul>
-            </article>
-
-            <article class="infra-card" data-reveal style="--d:140ms">
-                <span class="svc__ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
-                <h3>Maintenance &amp; vérification</h3>
-                <p>Un système de sécurité ne doit pas tomber en panne silencieusement.</p>
-                <ul class="svc__list">
-                    <li>Contrôle des enregistrements</li>
-                    <li>Nettoyage des optiques</li>
-                    <li>Mises à jour firmwares</li>
-                </ul>
-            </article>
-        </div>
-
-        <div class="also" data-reveal>
-            <strong>Zones d'intervention :</strong>
-            <div class="chips">
-                <span class="chip"><svg><use href="#i-pin"/></svg> Commerces &amp; boutiques</span>
-                <span class="chip"><svg><use href="#i-pin"/></svg> Bureaux &amp; sièges</span>
-                <span class="chip"><svg><use href="#i-pin"/></svg> Entrepôts &amp; dépôts</span>
-                <span class="chip"><svg><use href="#i-pin"/></svg> Résidences &amp; villas</span>
-                <span class="chip"><svg><use href="#i-pin"/></svg> Chantiers &amp; sites isolés</span>
-                <span class="chip"><svg><use href="#i-pin"/></svg> Écoles &amp; petites structures</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-<!-- ====================== TOUS LES SERVICES ====================== -->
-<section class="section section--soft" id="tous-les-services">
-    <div class="wrap">
-        <div class="services-band" data-reveal>
-            <div>
-                <span class="eyebrow"><i class="eyebrow__dot"></i> Huit prestations</span>
-                <h2 class="h-sec h-sec--stacked">Chaque service a sa page détaillée.</h2>
-                <p class="lede">
-                    Ce qui est compris, pour qui c'est fait, comment nous procédons et les questions
-                    fréquentes : tout est écrit page par page, sans passer par un appel commercial.
-                </p>
-            </div>
-            <a class="btn btn--primary btn--lg" href="services/index.html">
-                Voir les huit services
-                <svg aria-hidden="true"><use href="#i-arrow-r"/></svg>
-            </a>
         </div>
     </div>
 </section>
