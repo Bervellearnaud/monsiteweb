@@ -2913,7 +2913,21 @@ html[data-theme="dark"] .page-hero__ico { color: var(--brand-soft); }
     position: relative;
     overflow: hidden;
     background: var(--surface-2);
-    min-height: 320px;
+    /* Sans ratio, l'image en height:100% n'avait aucune hauteur à remplir :
+       elle disparaissait. On fixe donc le cadre, comme sur l'accueil. */
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+}
+
+.case__media picture { display: block; width: 100%; height: 100%; }
+
+/* Affiches (Paintball 2D, Puzzle Studio) : le titre et l'accroche sont dessinés
+   dans la partie gauche du visuel — on ne la recadre jamais. */
+.case--poster .case__media img { object-position: left center; }
+
+/* Sous 620 px, le navigateur charge l'affiche verticale : le cadre s'adapte. */
+@media (max-width: 620px) {
+    .case__media { aspect-ratio: 880 / 1100; }
 }
 
 .case__media img {
@@ -2979,8 +2993,12 @@ html[data-theme="dark"] .case__cols h3 { color: var(--brand-soft); }
 @media (max-width: 900px) {
     .case { grid-template-columns: 1fr; }
     .case:nth-child(even) .case__media { order: 0; }
-    .case__media { min-height: 0; aspect-ratio: 16 / 10; }
+    .case__media { aspect-ratio: 16 / 10; }
     .case__cols { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 620px) {
+    .case__media { aspect-ratio: 880 / 1100; }
 }
 
 /* ==========================================================================
@@ -3105,4 +3123,17 @@ html[data-theme="dark"] .family__more { color: var(--brand-soft); }
 @media (max-width: 1080px) {
     .nav__links a { padding: .5rem .55rem; font-size: .82rem; }
     .nav__links a[aria-current="page"] { background: transparent; }
+}
+
+/* Les principes de travail tiennent désormais sur trois cartes (le bloc
+   « On parle français » a été retiré) : la grille suit, sans trou à droite.
+   La grille de la méthode conserve, elle, ses quatre étapes. */
+.steps--3 { grid-template-columns: repeat(3, 1fr); }
+
+@media (max-width: 900px) {
+    .steps--3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+    .steps--3 { grid-template-columns: 1fr; }
 }
