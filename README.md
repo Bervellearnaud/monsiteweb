@@ -122,8 +122,8 @@ offre, réassurance, action.
    **cinq axes** (Infrastructure, Réseaux, Data, Web, Acquisition) en cartes
    larges, avec avance automatique (2,6 s d'arrêt + 0,6 s de glissade), pause,
    flèches, compteur, barre de progression, molette, glisser et clavier.
-3. **L'agence (`#agence`)** — qui nous sommes, puis les quatre principes :
-   propriété, devis clair, langage simple, mesure des résultats.
+3. **L'agence (`#agence`)** — qui nous sommes, puis les trois principes :
+   propriété, devis clair, mesure des résultats.
 4. **Services en aperçu (`#services`)** — les **quatre familles** (Web, Data,
    Acquisition, Infrastructure), chacune avec ses trois prestations et un lien
    vers son ancre du sommaire. Le détail vit sur `services/`.
@@ -155,7 +155,7 @@ offre, réassurance, action.
 | WhatsApp | Tous les CTA basculent vers un e-mail pré-rempli tant que `WHATSAPP_NUMBER` est vide |
 | Lightbox | Navigation Précédent / Suivant, fermeture au clavier et au clic sur le fond — sur l'accueil comme sur les études de cas |
 | Pages de service | 8 pages détaillées (offre, colonnes de détail, publics, FAQ propre, 3 services liés), menu qui adapte « FAQ » à la page courante |
-| Études de cas | Page projets : contexte, travail réalisé, résultat chiffré en mots, galerie et démos, une carte par projet |
+| Études de cas | Page projets : contexte, travail réalisé, résultat en mots, galerie et démos. Cadre du visuel à ratio fixe (`16 / 10`), affiches verticales sous 620 px et cadrage à gauche pour Paintball 2D et Puzzle Studio |
 
 ## Personnalisation
 
