@@ -2982,3 +2982,127 @@ html[data-theme="dark"] .case__cols h3 { color: var(--brand-soft); }
     .case__media { min-height: 0; aspect-ratio: 16 / 10; }
     .case__cols { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   19. Accueil « présentation de l'agence »
+   Quatre familles de prestations, projets en aperçu, bandeau de couverture.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   19.1 Les quatre familles
+   -------------------------------------------------------------------------- */
+.families {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.05rem;
+}
+
+.family {
+    --family-line: color-mix(in srgb, var(--brand) 30%, var(--line));
+    display: grid;
+    align-content: start;
+    gap: .7rem;
+    padding: 1.6rem 1.45rem 1.4rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow-xs);
+    transition: transform var(--t), box-shadow var(--t), border-color var(--t);
+}
+
+.family h3 { font-size: 1.2rem; letter-spacing: -.025em; }
+.family p { font-size: .9rem; color: var(--text); }
+
+.family__list {
+    list-style: none;
+    display: grid;
+    gap: .3rem;
+    padding: 0;
+    margin-top: .1rem;
+    font-size: .84rem;
+    color: var(--text);
+}
+
+.family__list li {
+    display: flex;
+    gap: .45rem;
+    align-items: flex-start;
+    line-height: 1.45;
+}
+
+.family__list li::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-top: .5rem;
+    border-radius: 50%;
+    background: var(--brand);
+    opacity: .55;
+}
+
+.family__more {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    margin-top: .35rem;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--brand-strong);
+    transition: var(--t-fast);
+}
+
+html[data-theme="dark"] .family__more { color: var(--brand-soft); }
+.family__more svg { width: 14px; height: 14px; }
+
+.family:hover {
+    transform: translateY(-5px);
+    border-color: var(--family-line);
+    box-shadow: var(--shadow-md);
+}
+
+.family:hover .family__more { gap: .55rem; }
+.family:hover .svc__ico { background: var(--grad); color: #fff; border-color: transparent; }
+
+.families__cta { margin-top: 1.85rem; text-align: center; }
+
+@media (max-width: 1080px) {
+    .families { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+    .families { grid-template-columns: 1fr; }
+    .families__cta .btn { width: 100%; }
+}
+
+/* Étapes en quatre colonnes, réutilisées sur l'accueil */
+.steps--4 { margin-top: clamp(1.75rem, 4vw, 2.75rem); }
+
+/* Projets en aperçu : deux cartes côte à côte, sans filtre */
+.projects--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (max-width: 900px) {
+    .projects--2 { grid-template-columns: 1fr; }
+}
+
+/* --------------------------------------------------------------------------
+   19.2 Bandeau de couverture (accueil, projets, à propos, sommaire services)
+   -------------------------------------------------------------------------- */
+#couverture .offer-grid { margin-bottom: 1.35rem; }
+#couverture .checks--grid-3 { margin-top: .35rem; }
+
+@media (max-width: 980px) {
+    #couverture .checks--grid-3 { grid-template-columns: 1fr; }
+}
+
+/* --------------------------------------------------------------------------
+   19.3 Navigation : cinq entrées, dont « Accueil »
+   -------------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+    .nav__links a { padding: .5rem .62rem; font-size: .84rem; }
+}
+
+@media (max-width: 1080px) {
+    .nav__links a { padding: .5rem .55rem; font-size: .82rem; }
+    .nav__links a[aria-current="page"] { background: transparent; }
+}
