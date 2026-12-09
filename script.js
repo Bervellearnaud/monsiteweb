@@ -52,6 +52,76 @@
     }
 
     /* ======================================================================
+       2 bis. Menu déroulant « Nos services »
+       Ouverture au clic ou au clavier, fermeture à Échap, au clic extérieur,
+       au changement de focus, et à la navigation. Le panneau n'est jamais
+       ouvert au survol seul : on évite les menus qui s'ouvrent par accident.
+       ====================================================================== */
+    $$("[data-drop]").forEach(function (drop) {
+        var btn = $(".nav__drop-btn", drop);
+        var menu = $(".nav__menu", drop);
+        if (!btn || !menu) return;
+
+        function setOpen(open) {
+            drop.classList.toggle("is-open", open);
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+
+        btn.addEventListener("click", function () {
+            setOpen(btn.getAttribute("aria-expanded") !== "true");
+        });
+
+        /* Le clic à l'intérieur du panneau ne doit pas le refermer avant le
+           départ vers la page choisie. */
+        menu.addEventListener("click", function (e) {
+            if (e.target.closest("a")) setOpen(false);
+        });
+
+        document.addEventListener("click", function (e) {
+            if (!drop.contains(e.target)) setOpen(false);
+        });
+
+        drop.addEventListener("focusout", function (e) {
+            if (!drop.contains(e.relatedTarget)) setOpen(false);
+        });
+
+        /* Échap : écoute sur le document, sinon la touche n'arrive jamais si le
+           focus est sorti du groupe (clic à l'extérieur par exemple). */
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && drop.classList.contains("is-open")) {
+                setOpen(false);
+                btn.focus();
+            }
+        });
+
+        /* Positionnement : si le panneau dépasse à droite, on l'aligne
+           autrement pour qu'il reste entièrement visible. */
+        function place() {
+            drop.classList.remove("align-right", "align-left");
+            var r = menu.getBoundingClientRect();
+            if (r.right > window.innerWidth - 16) drop.classList.add("align-right");
+            else if (r.left < 16) drop.classList.add("align-left");
+        }
+
+        btn.addEventListener("click", function () {
+            window.requestAnimationFrame(place);
+        });
+
+        drop.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                setOpen(false);
+                btn.focus();
+            }
+            if (e.key === "ArrowDown" && document.activeElement === btn) {
+                e.preventDefault();
+                setOpen(true);
+                var first = menu.querySelector("a");
+                if (first) first.focus();
+            }
+        });
+    });
+
+    /* ======================================================================
        2. Navigation : scroll, menu mobile, liens actifs
        ====================================================================== */
     var nav = $("#nav");
