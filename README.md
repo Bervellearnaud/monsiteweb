@@ -55,6 +55,14 @@ formulaire de l'accueil. La page courante est signalée par `aria-current`
 (`page` sur l'accueil, les projets, l'agence et le sommaire ; `true` sur
 « Nos services » depuis une fiche service).
 
+**Menu déroulant « Nos services ».** Le bouton ouvre les **huit prestations**
+plus une entrée « Les huit services » vers le sommaire, dans un panneau à deux
+colonnes. Ouverture au clic ou par la flèche bas, fermeture à `Échap`, au clic
+à l'extérieur, en quittant le groupe au clavier, ou après le choix d'un lien.
+Il ne s'ouvre **jamais au survol seul** : un menu qui s'ouvre par accident est
+plus gênant qu'utile. Sur mobile, les huit services sont directement visibles
+sous « Nos services » (pas de second niveau à déplier).
+
 **L'accueil présente l'agence**, il ne fait pas le travail des pages dédiées :
 quatre familles de prestations (Web, Data, Acquisition, Infrastructure), deux
 projets en aperçu, une section « ce que nous couvrons », la méthode, la FAQ
@@ -143,7 +151,7 @@ offre, réassurance, action.
 
 | Domaine | Détail |
 | --- | --- |
-| Navigation | Menu identique sur les 12 pages (Accueil · Nos services · Nos projets · À propos · Contact), `aria-current` sur la page courante, barre fixe, progression de lecture, menu mobile, disparition au scroll descendant |
+| Navigation | Menu identique sur les 12 pages (Accueil · Nos services · Nos projets · À propos · Contact), **menu déroulant « Nos services »** avec les 8 prestations (clic, flèche bas, Échap, clic extérieur), `aria-current` sur la page courante, barre fixe, progression de lecture, menu mobile, disparition au scroll descendant |
 | Thème | Bascule clair / sombre, préférence système par défaut, choix mémorisé dans `localStorage` |
 | Révélations | Animation d'apparition via `IntersectionObserver` |
 | Compteurs | Chiffres du bandeau KPI animés à l'arrivée dans le viewport |
