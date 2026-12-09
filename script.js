@@ -53,9 +53,10 @@
 
     /* ======================================================================
        2 bis. Menu déroulant « Nos services »
-       Ouverture au clic ou au clavier, fermeture à Échap, au clic extérieur,
-       au changement de focus, et à la navigation. Le panneau n'est jamais
-       ouvert au survol seul : on évite les menus qui s'ouvrent par accident.
+       Ouverture au survol, au clic ou au clavier. Fermeture à Échap, au clic
+       extérieur, au changement de focus, et à la navigation. Le survol est
+       ignoré sur les appareils sans souris : sinon un tap déclencherait
+       mouseenter puis click et refermerait le menu dans le même geste.
        ====================================================================== */
     $$("[data-drop]").forEach(function (drop) {
         var btn = $(".nav__drop-btn", drop);
@@ -67,8 +68,35 @@
             btn.setAttribute("aria-expanded", open ? "true" : "false");
         }
 
+        /* Survol : ouverture immédiate, fermeture différée pour laisser au
+           curseur le temps de traverser l'espace jusqu'au panneau. */
+        var hoverable = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+        var hoverOut = null;
+
+        function clearHoverOut() {
+            if (hoverOut) { clearTimeout(hoverOut); hoverOut = null; }
+        }
+
+        if (hoverable) {
+            drop.addEventListener("mouseenter", function () {
+                clearHoverOut();
+                if (drop.dataset.clickClosed) return;
+                setOpen(true);
+            });
+            drop.addEventListener("mouseleave", function () {
+                clearHoverOut();
+                delete drop.dataset.clickClosed;
+                hoverOut = setTimeout(function () { setOpen(false); }, 160);
+            });
+        }
+
+        /* Le clic garde la main : après un survol, il ferme et le menu ne se
+           rouvre pas tant que le curseur n'a pas quitté le groupe. */
         btn.addEventListener("click", function () {
-            setOpen(btn.getAttribute("aria-expanded") !== "true");
+            clearHoverOut();
+            var open = btn.getAttribute("aria-expanded") !== "true";
+            setOpen(open);
+            if (!open && hoverable) drop.dataset.clickClosed = "1";
         });
 
         /* Le clic à l'intérieur du panneau ne doit pas le refermer avant le
@@ -118,6 +146,17 @@
                 var first = menu.querySelector("a");
                 if (first) first.focus();
             }
+        });
+    });
+
+    /* « Nos services » sur mobile : un bouton qui déplie les huit fiches */
+    $$(".mnav__group").forEach(function (group) {
+        var sub = document.getElementById(group.getAttribute("aria-controls"));
+        if (!sub) return;
+        group.addEventListener("click", function () {
+            var open = group.getAttribute("aria-expanded") !== "true";
+            group.setAttribute("aria-expanded", open ? "true" : "false");
+            sub.hidden = !open;
         });
     });
 

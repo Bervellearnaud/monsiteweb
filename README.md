@@ -38,7 +38,7 @@ Il n'y a ni base de données ni moteur de gabarit à installer.
 | Nos projets | `/nos-projets.html` | 4 études de cas : contexte, travail réalisé, résultat, galerie, démos |
 | À propos | `/a-propos.html` | L'agence, ses principes, ses zones d'intervention, ses contacts |
 
-Les huit services et leurs URL :
+Les services et leurs URL :
 
 1. `creation-site-web` — création de site web
 2. `site-e-commerce` — boutique en ligne, paiement mobile money
@@ -56,12 +56,17 @@ formulaire de l'accueil. La page courante est signalée par `aria-current`
 « Nos services » depuis une fiche service).
 
 **Menu déroulant « Nos services ».** Le bouton ouvre les **huit prestations**
-plus une entrée « Les huit services » vers le sommaire, dans un panneau à deux
-colonnes. Ouverture au clic ou par la flèche bas, fermeture à `Échap`, au clic
-à l'extérieur, en quittant le groupe au clavier, ou après le choix d'un lien.
-Il ne s'ouvre **jamais au survol seul** : un menu qui s'ouvre par accident est
-plus gênant qu'utile. Sur mobile, les huit services sont directement visibles
-sous « Nos services » (pas de second niveau à déplier).
+dans un panneau à deux colonnes. Il s'ouvre au **survol** (fermeture différée
+de 160 ms, plus un pont invisible sur l'espace entre le bouton et le panneau
+pour que le menu ne clignote pas), au **clic**, et par la **flèche bas** au
+clavier. Fermeture à `Échap`, au clic à l'extérieur, en quittant le groupe au
+clavier, ou après le choix d'un lien. Le survol est ignoré sur les appareils
+sans souris : sinon un tap déclencherait `mouseenter` puis `click` et
+refermerait le menu dans le même geste.
+
+**Sur mobile**, « Nos services » est un bouton qui **déplie les huit fiches au
+tap** (chevron qui pivote, `aria-expanded` tenu à jour). Elles restent repliées
+par défaut, pour ne pas allonger un menu déjà long.
 
 **L'accueil présente l'agence**, il ne fait pas le travail des pages dédiées :
 quatre familles de prestations (Web, Data, Acquisition, Infrastructure), deux
@@ -151,7 +156,7 @@ offre, réassurance, action.
 
 | Domaine | Détail |
 | --- | --- |
-| Navigation | Menu identique sur les 12 pages (Accueil · Nos services · Nos projets · À propos · Contact), **menu déroulant « Nos services »** avec les 8 prestations (clic, flèche bas, Échap, clic extérieur), `aria-current` sur la page courante, barre fixe, progression de lecture, menu mobile, disparition au scroll descendant |
+| Navigation | Menu identique sur les 12 pages (Accueil · Nos services · Nos projets · À propos · Contact), **menu déroulant « Nos services »** avec les 8 prestations (survol, clic, flèche bas, Échap, clic extérieur), bouton dépliant sur mobile, `aria-current` sur la page courante, barre fixe, progression de lecture, menu mobile, disparition au scroll descendant |
 | Thème | Bascule clair / sombre, préférence système par défaut, choix mémorisé dans `localStorage` |
 | Révélations | Animation d'apparition via `IntersectionObserver` |
 | Compteurs | Chiffres du bandeau KPI animés à l'arrivée dans le viewport |

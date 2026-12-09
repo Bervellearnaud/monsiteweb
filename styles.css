@@ -3222,21 +3222,17 @@ html[data-theme="dark"] .family__more { color: var(--brand-soft); }
     background: color-mix(in srgb, var(--brand) 10%, transparent);
 }
 
-/* Ligne d'en-tête du panneau : le sommaire complet */
-.nav__menu-all {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-weight: 600 !important;
-    color: var(--brand-strong) !important;
-    border-bottom: 1px solid var(--line);
-    border-radius: 10px 10px 0 0 !important;
-    margin-bottom: .25rem;
-    padding-bottom: .7rem !important;
+/* Pont invisible entre le bouton et le panneau : le curseur ne quitte jamais
+   le groupe en traversant l'espace, donc le survol ne clignote pas. */
+.nav__drop.is-open::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: .75rem;
+    z-index: 1000;
 }
-
-html[data-theme="dark"] .nav__menu-all { color: var(--brand-soft) !important; }
 
 /* Sous-menu du menu mobile : toujours visible, pas de second niveau à ouvrir */
 .mnav__sub {
@@ -3260,15 +3256,37 @@ html[data-theme="dark"] .nav__menu-all { color: var(--brand-soft) !important; }
 .mnav__sub a::after { content: none; }
 .mnav__sub a:hover { color: var(--brand-strong); }
 
-.mnav__sub-all {
-    margin-top: .3rem;
-    font-weight: 600 !important;
-    color: var(--brand-strong) !important;
+/* « Nos services » sur mobile : un bouton qui déplie les huit fiches, pour ne
+   pas les laisser déployées en permanence dans un menu déjà long. */
+.mnav__group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1.05rem .25rem;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: none;
+    font-family: inherit;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
 }
 
-.mnav__sub-all svg { width: 15px; height: 15px; }
+.mnav__caret {
+    width: 16px;
+    height: 16px;
+    color: var(--brand);
+    transition: transform var(--t);
+}
 
-/* Le menu mobile devient défilant : il y a maintenant treize entrées */
+.mnav__group[aria-expanded="true"] .mnav__caret { transform: rotate(180deg); }
+
+/* `hidden` doit l'emporter sur le display:grid du sous-menu */
+.mnav__sub[hidden] { display: none; }
+
 .mnav { overflow-y: auto; }
 
 @media (max-width: 1180px) {

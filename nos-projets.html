@@ -156,8 +156,7 @@
                     Nos services
                     <svg class="nav__caret" aria-hidden="true"><use href="#i-chevron"/></svg>
                 </button>
-                <div class="nav__menu" id="servicesMenu" role="group" aria-label="Les huit services">
-                    <a class="nav__menu-all" href="services/index.html">Les huit services</a>
+                <div class="nav__menu" id="servicesMenu" role="group" aria-label="Nos services">
                     <a href="services/creation-site-web.html">Création de site web</a>
                     <a href="services/site-e-commerce.html">Sites e-commerce</a>
                     <a href="services/application-web.html">Applications web</a>
@@ -192,8 +191,10 @@
 
 <nav class="mnav" id="mobileNav" aria-label="Navigation mobile">
     <a href="index.html">Accueil</a>
-    <a href="services/index.html">Nos services</a>
-    <div class="mnav__sub" aria-label="Les huit services">
+    <button class="mnav__group" type="button" aria-expanded="false" aria-controls="servicesMobile">Nos services
+        <svg class="mnav__caret" aria-hidden="true"><use href="#i-chevron"/></svg>
+    </button>
+    <div class="mnav__sub" id="servicesMobile" hidden>
         <a href="services/creation-site-web.html">Création de site web</a>
         <a href="services/site-e-commerce.html">Sites e-commerce</a>
         <a href="services/application-web.html">Applications web</a>
@@ -202,7 +203,6 @@
         <a href="services/reseau-informatique.html">Réseaux informatiques</a>
         <a href="services/videosurveillance.html">Vidéosurveillance</a>
         <a href="services/installation-logiciel-serveur.html">Logiciels & serveurs</a>
-        <a class="mnav__sub-all" href="services/index.html">Les huit services <svg aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
     </div>
     <a href="nos-projets.html" aria-current="page">Nos projets</a>
     <a href="a-propos.html">À propos</a>
